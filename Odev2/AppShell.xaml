@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="Odev2.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:sayfalar="clr-namespace:Odev2.Sayfalar"
+       FlyoutBehavior="Flyout"
+       FlyoutWidth="220">
+
+    <!-- Menü sol üstteki ☰ simgesiyle açılır, bir sayfa seçilince kapanır; FlyoutWidth menünün genişliği -->
+    <!-- Sayfalar menüde bu sırayla görünür; uygulama ilk sayfa olan Ana Sayfa ile açılır -->
+
+    <ShellContent Title="Ana Sayfa"
+                  Route="anasayfa"
+                  ContentTemplate="{DataTemplate sayfalar:AnaSayfa}" />
+
+    <ShellContent Title="Kredi Hesaplama"
+                  Route="kredi"
+                  ContentTemplate="{DataTemplate sayfalar:KrediSayfasi}" />
+
+    <ShellContent Title="Vücut Kitle İndeksi"
+                  Route="vki"
+                  ContentTemplate="{DataTemplate sayfalar:VkiSayfasi}" />
+
+    <ShellContent Title="Renk Seçici"
+                  Route="renk"
+                  ContentTemplate="{DataTemplate sayfalar:RenkSayfasi}" />
+</Shell>

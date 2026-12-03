@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2.Sayfalar.RenkSayfasi"
+             Title="Renk Seçici">
+
+    <!-- Sayfanın arka plan rengi kod-arkasında, seçilen renge göre değiştirilir -->
+    <!-- MaximumWidthRequest: kart en fazla 480 genişlikte ortada durur, çevresi seçilen renkle boyanır -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="480">
+
+            <Border Style="{StaticResource KartStili}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Renk Ayarı" Style="{StaticResource KartBasligiStili}" />
+
+                    <!-- Kırmızı (R): 0 - 255 -->
+                    <Label Text="Kırmızı (R)" Style="{StaticResource AlanEtiketiStili}" />
+                    <Grid ColumnDefinitions="*,48" ColumnSpacing="10">
+                        <Slider x:Name="sldKirmizi"
+                                Maximum="255"
+                                Value="15"
+                                MinimumTrackColor="{StaticResource KirmiziTon}"
+                                ThumbColor="{StaticResource KirmiziTon}"
+                                ValueChanged="RenkDegisti" />
+                        <Label x:Name="lblKirmizi"
+                               Grid.Column="1"
+                               Style="{StaticResource DegerEtiketiStili}" />
+                    </Grid>
+
+                    <!-- Yeşil (G): 0 - 255 -->
+                    <Label Text="Yeşil (G)" Style="{StaticResource AlanEtiketiStili}" />
+                    <Grid ColumnDefinitions="*,48" ColumnSpacing="10">
+                        <Slider x:Name="sldYesil"
+                                Maximum="255"
+                                Value="118"
+                                MinimumTrackColor="{StaticResource YesilTon}"
+                                ThumbColor="{StaticResource YesilTon}"
+                                ValueChanged="RenkDegisti" />
+                        <Label x:Name="lblYesil"
+                               Grid.Column="1"
+                               Style="{StaticResource DegerEtiketiStili}" />
+                    </Grid>
+
+                    <!-- Mavi (B): 0 - 255 -->
+                    <Label Text="Mavi (B)" Style="{StaticResource AlanEtiketiStili}" />
+                    <Grid ColumnDefinitions="*,48" ColumnSpacing="10">
+                        <Slider x:Name="sldMavi"
+                                Maximum="255"
+                                Value="110"
+                                MinimumTrackColor="{StaticResource MaviTon}"
+                                ThumbColor="{StaticResource MaviTon}"
+                                ValueChanged="RenkDegisti" />
+                        <Label x:Name="lblMavi"
+                               Grid.Column="1"
+                               Style="{StaticResource DegerEtiketiStili}" />
+                    </Grid>
+
+                    <!-- Oluşan renk kodu: #RRGGBB -->
+                    <Label Text="Renk Kodu"
+                           Style="{StaticResource AlanEtiketiStili}"
+                           HorizontalOptions="Center"
+                           Margin="0,8,0,0" />
+                    <Label x:Name="lblRenkKodu" Style="{StaticResource RenkKoduStili}" />
+
+                    <!-- İki buton yan yana -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,8,0,0">
+                        <Button Text="Kopyala"
+                                Style="{StaticResource IkincilButonStili}"
+                                Clicked="KopyalaTiklandi" />
+                        <Button Grid.Column="1"
+                                Text="Rastgele Renk"
+                                Clicked="RastgeleTiklandi" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

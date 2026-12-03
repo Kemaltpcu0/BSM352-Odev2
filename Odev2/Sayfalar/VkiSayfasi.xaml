@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2.Sayfalar.VkiSayfasi"
+             Title="Vücut Kitle İndeksi">
+
+    <!-- MaximumWidthRequest: pencere ne kadar genişse genişlesin içerik en fazla 480 genişlikte, ortada durur -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="480">
+
+            <!-- ===== Ölçüler: iki Slider ve yanlarında değer etiketleri ===== -->
+            <Border Style="{StaticResource KartStili}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Ölçüleriniz" Style="{StaticResource KartBasligiStili}" />
+
+                    <!-- Kilo: 30 - 200 kg -->
+                    <Label Text="Kilo (kg)" Style="{StaticResource AlanEtiketiStili}" />
+                    <Grid ColumnDefinitions="*,72" ColumnSpacing="10">
+                        <Slider x:Name="sldKilo"
+                                Maximum="200"
+                                Minimum="30"
+                                Value="70"
+                                ValueChanged="OlcuDegisti" />
+                        <Label x:Name="lblKilo"
+                               Grid.Column="1"
+                               Style="{StaticResource DegerEtiketiStili}" />
+                    </Grid>
+
+                    <!-- Boy: 100 - 220 cm -->
+                    <Label Text="Boy (cm)" Style="{StaticResource AlanEtiketiStili}" />
+                    <Grid ColumnDefinitions="*,72" ColumnSpacing="10">
+                        <Slider x:Name="sldBoy"
+                                Maximum="220"
+                                Minimum="100"
+                                Value="170"
+                                ValueChanged="OlcuDegisti" />
+                        <Label x:Name="lblBoy"
+                               Grid.Column="1"
+                               Style="{StaticResource DegerEtiketiStili}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== Sonuç: slider'lar değiştikçe kendiliğinden güncellenir ===== -->
+            <Border Style="{StaticResource KartStili}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Vücut Kitle İndeksiniz"
+                           Style="{StaticResource KartBasligiStili}"
+                           HorizontalOptions="Center" />
+                    <Label x:Name="lblVki" Style="{StaticResource SonucStili}" />
+                    <Label x:Name="lblDurum" Style="{StaticResource DurumStili}" />
+                    <Label Text="VKİ = Kilo / (Boy × Boy), boy metre cinsinden"
+                           Style="{StaticResource AciklamaStili}"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

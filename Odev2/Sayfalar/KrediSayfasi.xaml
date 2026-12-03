@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2.Sayfalar.KrediSayfasi"
+             Title="Kredi Hesaplama">
+
+    <!-- MaximumWidthRequest: pencere ne kadar genişse genişlesin içerik en fazla 480 genişlikte, ortada durur -->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="480">
+
+            <!-- ===== Kredi bilgileri ===== -->
+            <Border Style="{StaticResource KartStili}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Kredi Bilgileri" Style="{StaticResource KartBasligiStili}" />
+
+                    <!-- Kredi türü: Picker, seçenekler XAML'da dizi olarak verildi -->
+                    <Label Text="Kredi Türü" Style="{StaticResource AlanEtiketiStili}" />
+                    <Picker x:Name="pckKrediTuru">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>İhtiyaç Kredisi</x:String>
+                                <x:String>Taşıt Kredisi</x:String>
+                                <x:String>Konut Kredisi</x:String>
+                                <x:String>Ticari Kredi</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <!-- Kredi tutarı -->
+                    <Label Text="Kredi Tutarı (TL)" Style="{StaticResource AlanEtiketiStili}" />
+                    <Entry x:Name="entTutar"
+                           Placeholder="Örn: 100000"
+                           MaxLength="12" />
+
+                    <!-- Faiz oranı: hesaplama formülü aylık oranla çalışır -->
+                    <Label Text="Aylık Faiz Oranı (%)" Style="{StaticResource AlanEtiketiStili}" />
+                    <Entry x:Name="entFaiz"
+                           Placeholder="Örn: 1,39"
+                           MaxLength="6" />
+
+                    <!-- Vade: Slider, seçilen değer yanındaki etikette görünür -->
+                    <Label Text="Vade (Ay)" Style="{StaticResource AlanEtiketiStili}" />
+                    <Grid ColumnDefinitions="*,64" ColumnSpacing="10">
+                        <!-- Maximum, Minimum'dan önce yazılır; ValueChanged en sonda olmalı -->
+                        <Slider x:Name="sldVade"
+                                Maximum="120"
+                                Minimum="1"
+                                Value="12"
+                                ValueChanged="VadeDegisti" />
+                        <Label x:Name="lblVade"
+                               Grid.Column="1"
+                               Text="12 ay"
+                               Style="{StaticResource DegerEtiketiStili}" />
+                    </Grid>
+
+                    <Button Text="Hesapla" Clicked="HesaplaTiklandi" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  Sonuç  -->
+            <Border Style="{StaticResource KartStili}">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="12">
+                    <Label Grid.ColumnSpan="2" Text="Sonuç" Style="{StaticResource KartBasligiStili}" />
+
+                    <Label Grid.Row="1" Text="Aylık Taksit" />
+                    <Label x:Name="lblTaksit" Grid.Row="1" Grid.Column="1" Text="-"
+                           Style="{StaticResource DegerEtiketiStili}" />
+
+                    <Label Grid.Row="2" Text="Toplam Ödeme" />
+                    <Label x:Name="lblToplamOdeme" Grid.Row="2" Grid.Column="1" Text="-"
+                           Style="{StaticResource DegerEtiketiStili}" />
+
+                    <Label Grid.Row="3" Text="Toplam Faiz" />
+                    <Label x:Name="lblToplamFaiz" Grid.Row="3" Grid.Column="1" Text="-"
+                           Style="{StaticResource DegerEtiketiStili}" />
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ===== Sayfa ve Shell ===== -->
+
+    <!-- Örtük stil: ApplyToDerivedTypes sayesinde ContentPage'den türeyen bütün sayfalara uygulanır -->
+    <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{StaticResource SayfaArkaPlan}" />
+    </Style>
+
+    <!-- AppShell, Shell'den türediği için burada da ApplyToDerivedTypes gerekir -->
+    <Style TargetType="Shell" ApplyToDerivedTypes="True">
+        <Setter Property="Shell.BackgroundColor" Value="{StaticResource UstCubukArkaPlan}" />
+        <Setter Property="Shell.ForegroundColor" Value="{StaticResource VurguKoyu}" />
+        <Setter Property="Shell.TitleColor" Value="{StaticResource YaziRengi}" />
+        <Setter Property="FlyoutBackgroundColor" Value="{StaticResource KartArkaPlan}" />
+    </Style>
+
+    <!-- ===== Etiketler ===== -->
+
+    <!-- Bütün etiket stillerinin temeli -->
+    <Style x:Key="OrtakEtiketStili" TargetType="Label">
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{StaticResource YaziRengi}" />
+    </Style>
+
+    <!-- Örtük: Style yazılmayan bütün Label'lar -->
+    <Style TargetType="Label" BasedOn="{StaticResource OrtakEtiketStili}" />
+
+    <!-- Açık stiller: yalnız Style="{StaticResource ...}" yazılan Label'lara -->
+    <Style x:Key="SayfaBasligiStili" TargetType="Label" BasedOn="{StaticResource OrtakEtiketStili}">
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="24" />
+    </Style>
+
+    <Style x:Key="KartBasligiStili" TargetType="Label" BasedOn="{StaticResource OrtakEtiketStili}">
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="TextColor" Value="{StaticResource Vurgu}" />
+    </Style>
+
+    <Style x:Key="AlanEtiketiStili" TargetType="Label" BasedOn="{StaticResource OrtakEtiketStili}">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource SolukYazi}" />
+    </Style>
+
+    <!-- Slider'ın yanındaki değer ve sonuç değerleri -->
+    <Style x:Key="DegerEtiketiStili" TargetType="Label" BasedOn="{StaticResource OrtakEtiketStili}">
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="TextColor" Value="{StaticResource Vurgu}" />
+        <Setter Property="HorizontalOptions" Value="End" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- VKİ sonucu gibi büyük gösterilen sayı -->
+    <Style x:Key="SonucStili" TargetType="Label" BasedOn="{StaticResource OrtakEtiketStili}">
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="40" />
+        <Setter Property="TextColor" Value="{StaticResource Vurgu}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="DurumStili" TargetType="Label" BasedOn="{StaticResource OrtakEtiketStili}">
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="RenkKoduStili" TargetType="Label" BasedOn="{StaticResource OrtakEtiketStili}">
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="AciklamaStili" TargetType="Label" BasedOn="{StaticResource OrtakEtiketStili}">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{StaticResource SolukYazi}" />
+    </Style>
+
+    <!-- ===== Giriş kontrolleri ===== -->
+
+    <Style TargetType="Entry">
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource YaziRengi}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource SolukYazi}" />
+    </Style>
+
+    <Style TargetType="Picker">
+        <Setter Property="FontFamily" Value="OpenSansRegular" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource YaziRengi}" />
+    </Style>
+
+    <Style TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="{StaticResource Vurgu}" />
+        <Setter Property="MaximumTrackColor" Value="{StaticResource Cizgi}" />
+        <Setter Property="ThumbColor" Value="{StaticResource Vurgu}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- ===== Butonlar ===== -->
+
+    <Style x:Key="OrtakButonStili" TargetType="Button">
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Vurgu}" />
+        <Setter Property="TextColor" Value="{StaticResource BeyazYazi}" />
+    </Style>
+
+    <!-- Örtük: bütün butonlar ortak stili alır -->
+    <Style TargetType="Button" BasedOn="{StaticResource OrtakButonStili}" />
+
+    <!-- Açık: ikinci planda kalan buton (Kopyala) -->
+    <Style x:Key="IkincilButonStili" TargetType="Button" BasedOn="{StaticResource OrtakButonStili}">
+        <Setter Property="BackgroundColor" Value="{StaticResource VurguAcik}" />
+        <Setter Property="TextColor" Value="{StaticResource VurguKoyu}" />
+    </Style>
+
+    <!-- ===== Kartlar ve çerçeveler ===== -->
+
+    <!-- Sayfalardaki beyaz kutular -->
+    <Style x:Key="KartStili" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource KartArkaPlan}" />
+        <Setter Property="Stroke" Value="{StaticResource Cizgi}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Padding" Value="18" />
+    </Style>
+
+    <!-- Ana sayfadaki yuvarlak profil resmi çerçevesi (160 genişlikte 80 köşe = daire) -->
+    <Style x:Key="ProfilCercevesiStili" TargetType="Border">
+        <Setter Property="WidthRequest" Value="160" />
+        <Setter Property="HeightRequest" Value="160" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 80" />
+        <Setter Property="Stroke" Value="{StaticResource Vurgu}" />
+        <Setter Property="StrokeThickness" Value="3" />
+        <Setter Property="BackgroundColor" Value="{StaticResource VurguAcik}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+</ResourceDictionary>

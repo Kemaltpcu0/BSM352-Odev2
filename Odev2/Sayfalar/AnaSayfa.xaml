@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Odev2.Sayfalar.AnaSayfa"
+             Title="Ana Sayfa">
+
+    <!-- MaximumWidthRequest: pencere ne kadar genişse genişlesin içerik en fazla 480 genişlikte, ortada durur -->
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12" MaximumWidthRequest="480" VerticalOptions="Center">
+
+            <!-- Profil resmi: Resources/Images/profil.png, Border ile yuvarlak çerçeve içinde -->
+            <Border Style="{StaticResource ProfilCercevesiStili}">
+                <Image Source="profil.png" Aspect="AspectFill" />
+            </Border>
+
+            <!-- Öğrencinin adı ve soyadı -->
+            <Label Text="Kemal TOPCU"
+                   Style="{StaticResource SayfaBasligiStili}"
+                   HorizontalOptions="Center"
+                   Margin="0,8,0,0" />
+
+            <Label Text="Bartın Üniversitesi · Bilgisayar Mühendisliği"
+                   Style="{StaticResource AlanEtiketiStili}"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Ödev bilgisi -->
+            <Border Style="{StaticResource KartStili}" Margin="0,16,0,0">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="BSM352 Görsel Programlama"
+                           Style="{StaticResource KartBasligiStili}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Ödev 2"
+                           Style="{StaticResource SayfaBasligiStili}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Menüden Kredi Hesaplama, Vücut Kitle İndeksi ve Renk Seçici sayfalarına geçebilirsiniz."
+                           Style="{StaticResource AciklamaStili}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
